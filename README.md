@@ -42,6 +42,7 @@ The various factors are then graphed to compare their historical variation (1967
 
 | Path | Contents |
 |---|---|
+| `references/` | **the single source of reference data** (authors, years, titles, pages, APA references) for this project, CSCLbot and MYbot: `books.csv`, `documents.csv` and `build_references.py`; see its README |
 | `scripts/` | ~115 Python scripts — RAG pipeline, build tools, analysis, reporting |
 | `chunkers/`, `embedders/`, `parsers/`, `summarizers/` | Core pipeline modules |
 | `reports/` | CSV, TXT, JSON analysis outputs (cluster assignments, citation data, timelines) |
