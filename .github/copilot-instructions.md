@@ -25,7 +25,8 @@ The Copilot assistant is acting as a **data analysis and programming collaborato
 
 ## User identity
 
-The project runs on a 2026 Macbook Pro with an Apple M5 Chip set, 32 GB Memory, 4 TB Storage
+The project runs on a 2026 Macbook Pro with an Apple M5 Chip set, 32 GB Memory, 4 TB Storage. The M5 has a 10-core CPU (4 performance P-cores and 6 efficiency E-cores),
+a 10-core GPU graphics and 16-core Neural engine co-processor.
 
 The User is trained in computer science, including AI, with a BS from MIT (1967) and a PhD from Colorado (1994).
 He is also trained in philosophy, especially German social thought, at MIT, Heidelberg, Frankfurt, with a PhD from Northwestern ()
