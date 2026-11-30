@@ -41164,8 +41164,8 @@
    "authors": [
     {
      "family": "Bender",
-     "given": "Emily M.",
-     "initials": "E. M."
+     "given": "Emily",
+     "initials": "E."
     },
     {
      "family": "Gebru",
@@ -41192,8 +41192,8 @@
    "article_number": null,
    "doi": "10.1145/3442188.3445922",
    "url": null,
-   "apa_md": "Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? *Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency*. https://doi.org/10.1145/3442188.3445922",
-   "apa": "Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency. https://doi.org/10.1145/3442188.3445922",
+   "apa_md": "Bender, E., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? *Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency*. https://doi.org/10.1145/3442188.3445922",
+   "apa": "Bender, E., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency. https://doi.org/10.1145/3442188.3445922",
    "cite_short": "Bender et al., 2021",
    "corpus": {
     "project": "ai-papers",
@@ -41261,10 +41261,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -41428,8 +41426,8 @@
     },
     {
      "family": "Gomez",
-     "given": "Aidan N.",
-     "initials": "A. N."
+     "given": "Aidan",
+     "initials": "A."
     },
     {
      "family": "Kaiser",
@@ -41451,8 +41449,8 @@
    "article_number": null,
    "doi": null,
    "url": "https://arxiv.org/abs/1706.03762",
-   "apa_md": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. *arXiv*. https://arxiv.org/abs/1706.03762",
-   "apa": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. arXiv. https://arxiv.org/abs/1706.03762",
+   "apa_md": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. *arXiv*. https://arxiv.org/abs/1706.03762",
+   "apa": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. arXiv. https://arxiv.org/abs/1706.03762",
    "cite_short": "Vaswani et al., 2017",
    "corpus": {
     "project": "ai-papers",
@@ -41877,10 +41875,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -41937,10 +41933,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42092,10 +42086,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42142,10 +42134,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42154,7 +42144,9 @@
    "in_corpus": true,
    "authors": [
     {
-     "literal": "Paul A. Kirschner"
+     "family": "Kirschner",
+     "given": "Paul",
+     "initials": "P."
     }
    ],
    "year": 2017,
@@ -42166,9 +42158,9 @@
    "article_number": null,
    "doi": null,
    "url": null,
-   "apa_md": "Paul A. Kirschner. (2017). From Cognitive Load Theory to Collaborative Cognitive Load Theory.",
-   "apa": "Paul A. Kirschner. (2017). From Cognitive Load Theory to Collaborative Cognitive Load Theory.",
-   "cite_short": "Paul A. Kirschner, 2017",
+   "apa_md": "Kirschner, P. (2017). From Cognitive Load Theory to Collaborative Cognitive Load Theory.",
+   "apa": "Kirschner, P. (2017). From Cognitive Load Theory to Collaborative Cognitive Load Theory.",
+   "cite_short": "Kirschner, 2017",
    "corpus": {
     "project": "ai-papers",
     "record_id": "from-cognitive-load-theory-to-collaborative-cognit"
@@ -42508,7 +42500,7 @@
     }
    ],
    "year": 2026,
-   "title": "Me, Myself, and $π$ : Evaluating and Explaining LLM Introspection",
+   "title": "Me, Myself, and pi : Evaluating and Explaining LLM Introspection",
    "container": {
     "title": "arXiv"
    },
@@ -42516,8 +42508,8 @@
    "article_number": null,
    "doi": null,
    "url": "https://arxiv.org/abs/2603.20276",
-   "apa_md": "Naphade, A., Bhargav, S., Lim, S., & Shah, M. (2026). Me, Myself, and $π$ : Evaluating and Explaining LLM Introspection. *arXiv*. https://arxiv.org/abs/2603.20276",
-   "apa": "Naphade, A., Bhargav, S., Lim, S., & Shah, M. (2026). Me, Myself, and $π$ : Evaluating and Explaining LLM Introspection. arXiv. https://arxiv.org/abs/2603.20276",
+   "apa_md": "Naphade, A., Bhargav, S., Lim, S., & Shah, M. (2026). Me, Myself, and pi : Evaluating and Explaining LLM Introspection. *arXiv*. https://arxiv.org/abs/2603.20276",
+   "apa": "Naphade, A., Bhargav, S., Lim, S., & Shah, M. (2026). Me, Myself, and pi : Evaluating and Explaining LLM Introspection. arXiv. https://arxiv.org/abs/2603.20276",
    "cite_short": "Naphade et al., 2026",
    "corpus": {
     "project": "ai-papers",
@@ -43832,10 +43824,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43933,7 +43923,9 @@
    "in_corpus": true,
    "authors": [
     {
-     "literal": "Alexander Rush"
+     "family": "Rush",
+     "given": "Alexander",
+     "initials": "A."
     }
    ],
    "year": 2018,
@@ -43945,9 +43937,9 @@
    "article_number": null,
    "doi": null,
    "url": null,
-   "apa_md": "Alexander Rush. (2018). The Annotated Transformer.",
-   "apa": "Alexander Rush. (2018). The Annotated Transformer.",
-   "cite_short": "Alexander Rush, 2018",
+   "apa_md": "Rush, A. (2018). The Annotated Transformer.",
+   "apa": "Rush, A. (2018). The Annotated Transformer.",
+   "cite_short": "Rush, 2018",
    "corpus": {
     "project": "ai-papers",
     "record_id": "the-annotated-transformer"
@@ -44300,10 +44292,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44313,8 +44303,8 @@
    "authors": [
     {
      "family": "Hu",
-     "given": "Edward J.",
-     "initials": "E. J."
+     "given": "Edward",
+     "initials": "E."
     },
     {
      "family": "Shen",
@@ -44361,8 +44351,8 @@
    "article_number": null,
    "doi": null,
    "url": "https://arxiv.org/abs/2106.09685",
-   "apa_md": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021). LoRA: Low-Rank Adaptation of Large Language Models. *arXiv*. https://arxiv.org/abs/2106.09685",
-   "apa": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021). LoRA: Low-Rank Adaptation of Large Language Models. arXiv. https://arxiv.org/abs/2106.09685",
+   "apa_md": "Hu, E., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021). LoRA: Low-Rank Adaptation of Large Language Models. *arXiv*. https://arxiv.org/abs/2106.09685",
+   "apa": "Hu, E., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021). LoRA: Low-Rank Adaptation of Large Language Models. arXiv. https://arxiv.org/abs/2106.09685",
    "cite_short": "Hu et al., 2021",
    "corpus": {
     "project": "ai-papers",
@@ -44375,10 +44365,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44455,10 +44443,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44525,10 +44511,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44565,10 +44549,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44630,10 +44612,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44735,10 +44715,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44773,8 +44751,8 @@
     },
     {
      "family": "Bernstein",
-     "given": "Michael S.",
-     "initials": "M. S."
+     "given": "Michael",
+     "initials": "M."
     }
    ],
    "year": 2023,
@@ -44786,8 +44764,8 @@
    "article_number": null,
    "doi": null,
    "url": "https://arxiv.org/abs/2304.03442",
-   "apa_md": "Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative Agents: Interactive Simulacra of Human Behavior. *arXiv*. https://arxiv.org/abs/2304.03442",
-   "apa": "Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative Agents: Interactive Simulacra of Human Behavior. arXiv. https://arxiv.org/abs/2304.03442",
+   "apa_md": "Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. (2023). Generative Agents: Interactive Simulacra of Human Behavior. *arXiv*. https://arxiv.org/abs/2304.03442",
+   "apa": "Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. (2023). Generative Agents: Interactive Simulacra of Human Behavior. arXiv. https://arxiv.org/abs/2304.03442",
    "cite_short": "Park et al., 2023",
    "corpus": {
     "project": "ai-papers",
@@ -44800,10 +44778,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44828,8 +44804,8 @@
     },
     {
      "family": "Bowman",
-     "given": "Samuel R.",
-     "initials": "S. R."
+     "given": "Samuel",
+     "initials": "S."
     }
    ],
    "year": 2023,
@@ -44841,8 +44817,8 @@
    "article_number": null,
    "doi": null,
    "url": "https://arxiv.org/abs/2305.04388",
-   "apa_md": "Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. *arXiv*. https://arxiv.org/abs/2305.04388",
-   "apa": "Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. arXiv. https://arxiv.org/abs/2305.04388",
+   "apa_md": "Turpin, M., Michael, J., Perez, E., & Bowman, S. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. *arXiv*. https://arxiv.org/abs/2305.04388",
+   "apa": "Turpin, M., Michael, J., Perez, E., & Bowman, S. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. arXiv. https://arxiv.org/abs/2305.04388",
    "cite_short": "Turpin et al., 2023",
    "corpus": {
     "project": "ai-papers",
@@ -44855,10 +44831,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44915,10 +44889,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44980,10 +44952,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45165,10 +45135,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45270,10 +45238,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45345,10 +45311,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45358,8 +45322,8 @@
    "authors": [
     {
      "family": "Sumers",
-     "given": "Theodore R.",
-     "initials": "T. R."
+     "given": "Theodore",
+     "initials": "T."
     },
     {
      "family": "Yao",
@@ -45373,8 +45337,8 @@
     },
     {
      "family": "Griffiths",
-     "given": "Thomas L.",
-     "initials": "T. L."
+     "given": "Thomas",
+     "initials": "T."
     }
    ],
    "year": 2023,
@@ -45386,8 +45350,8 @@
    "article_number": null,
    "doi": null,
    "url": "https://arxiv.org/abs/2309.02427",
-   "apa_md": "Sumers, T. R., Yao, S., Narasimhan, K., & Griffiths, T. L. (2023). Cognitive Architectures for Language Agents. *arXiv*. https://arxiv.org/abs/2309.02427",
-   "apa": "Sumers, T. R., Yao, S., Narasimhan, K., & Griffiths, T. L. (2023). Cognitive Architectures for Language Agents. arXiv. https://arxiv.org/abs/2309.02427",
+   "apa_md": "Sumers, T., Yao, S., Narasimhan, K., & Griffiths, T. (2023). Cognitive Architectures for Language Agents. *arXiv*. https://arxiv.org/abs/2309.02427",
+   "apa": "Sumers, T., Yao, S., Narasimhan, K., & Griffiths, T. (2023). Cognitive Architectures for Language Agents. arXiv. https://arxiv.org/abs/2309.02427",
    "cite_short": "Sumers et al., 2023",
    "corpus": {
     "project": "ai-papers",
@@ -45400,10 +45364,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45433,8 +45395,8 @@
     },
     {
      "family": "Patil",
-     "given": "Shishir G.",
-     "initials": "S. G."
+     "given": "Shishir",
+     "initials": "S."
     },
     {
      "family": "Stoica",
@@ -45443,8 +45405,8 @@
     },
     {
      "family": "Gonzalez",
-     "given": "Joseph E.",
-     "initials": "J. E."
+     "given": "Joseph",
+     "initials": "J."
     }
    ],
    "year": 2023,
@@ -45456,8 +45418,8 @@
    "article_number": null,
    "doi": null,
    "url": "https://arxiv.org/abs/2310.08560",
-   "apa_md": "Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., & Gonzalez, J. E. (2023). MemGPT: Towards LLMs as Operating Systems. *arXiv*. https://arxiv.org/abs/2310.08560",
-   "apa": "Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., & Gonzalez, J. E. (2023). MemGPT: Towards LLMs as Operating Systems. arXiv. https://arxiv.org/abs/2310.08560",
+   "apa_md": "Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S., Stoica, I., & Gonzalez, J. (2023). MemGPT: Towards LLMs as Operating Systems. *arXiv*. https://arxiv.org/abs/2310.08560",
+   "apa": "Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S., Stoica, I., & Gonzalez, J. (2023). MemGPT: Towards LLMs as Operating Systems. arXiv. https://arxiv.org/abs/2310.08560",
    "cite_short": "Packer et al., 2023",
    "corpus": {
     "project": "ai-papers",
@@ -45470,10 +45432,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45483,8 +45443,8 @@
    "authors": [
     {
      "family": "Binder",
-     "given": "Felix J",
-     "initials": "F. J."
+     "given": "Felix",
+     "initials": "F."
     },
     {
      "family": "Chua",
@@ -45536,8 +45496,8 @@
    "article_number": null,
    "doi": null,
    "url": "https://arxiv.org/abs/2410.13787",
-   "apa_md": "Binder, F. J., Chua, J., Korbak, T., Sleight, H., Hughes, J., Long, R., Perez, E., Turpin, M., & Evans, O. (2024). Looking Inward: Language Models Can Learn About Themselves by Introspection. *arXiv*. https://arxiv.org/abs/2410.13787",
-   "apa": "Binder, F. J., Chua, J., Korbak, T., Sleight, H., Hughes, J., Long, R., Perez, E., Turpin, M., & Evans, O. (2024). Looking Inward: Language Models Can Learn About Themselves by Introspection. arXiv. https://arxiv.org/abs/2410.13787",
+   "apa_md": "Binder, F., Chua, J., Korbak, T., Sleight, H., Hughes, J., Long, R., Perez, E., Turpin, M., & Evans, O. (2024). Looking Inward: Language Models Can Learn About Themselves by Introspection. *arXiv*. https://arxiv.org/abs/2410.13787",
+   "apa": "Binder, F., Chua, J., Korbak, T., Sleight, H., Hughes, J., Long, R., Perez, E., Turpin, M., & Evans, O. (2024). Looking Inward: Language Models Can Learn About Themselves by Introspection. arXiv. https://arxiv.org/abs/2410.13787",
    "cite_short": "Binder et al., 2024",
    "corpus": {
     "project": "ai-papers",
@@ -45550,10 +45510,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45660,10 +45618,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45672,7 +45628,9 @@
    "in_corpus": true,
    "authors": [
     {
-     "literal": "Ahsen Çini"
+     "family": "Çini",
+     "given": "Ahsen",
+     "initials": "A."
     }
    ],
    "year": 2022,
@@ -45684,9 +45642,9 @@
    "article_number": null,
    "doi": null,
    "url": null,
-   "apa_md": "Ahsen Çini. (2022). How multiple levels of metacognitive awareness operate in collaborative problem solving.",
-   "apa": "Ahsen Çini. (2022). How multiple levels of metacognitive awareness operate in collaborative problem solving.",
-   "cite_short": "Ahsen Çini, 2022",
+   "apa_md": "Çini, A. (2022). How multiple levels of metacognitive awareness operate in collaborative problem solving.",
+   "apa": "Çini, A. (2022). How multiple levels of metacognitive awareness operate in collaborative problem solving.",
+   "cite_short": "Çini, 2022",
    "corpus": {
     "project": "ai-papers",
     "record_id": "how-multiple-levels-of-metacognitive-awareness-ope"
