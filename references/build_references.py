@@ -37,6 +37,13 @@ TARGETS = [  # generated copies, so that each project runs from its own folder
 ]
 JOURNAL = "International Journal of Computer-Supported Collaborative Learning"
 TYPES = {"journal_article", "editorial", "book_review", "correction", "book_chapter"}
+OTHER_TYPES = {
+    "preprint",
+    "article",
+    "web_page",
+    "book",
+}  # other works, e.g. AI papers; see `venue`
+TYPES |= OTHER_TYPES
 RELATIONS = {"reprint_of", "reprinted_in", "same_text_as"}
 
 
@@ -95,9 +102,24 @@ def sentence(title: str) -> str:
     return title if title[-1] in ".?!" else title + "."
 
 
+def other_reference(row: dict, head: str) -> str:
+    """Preprints (venue 'arXiv'), papers in other journals or proceedings, web pages and books."""
+    link = f"https://doi.org/{row['doi']}" if row["doi"] else row["url"]
+    tail = f" {link}" if link else ""
+    venue, title = row["venue"], row["title"]
+    if row["type"] == "preprint":
+        body = f"{sentence(title)} *{venue or 'arXiv'}*."
+    elif row["type"] == "article":
+        body = f"{sentence(title)} *{venue}*." if venue else sentence(title)
+    else:  # web page, book: the title is the work
+        body = f"*{title.rstrip('.')}*." + (f" {venue}." if venue else "")
+    return f"{head} {body}{tail}".replace("..", ".")
+
+
 def reference(row: dict, book: dict | None, authors: list[dict]) -> str:
     """The APA reference with *italics* marked by asterisks."""
-    head = f"{format_authors(authors)} ({row['year']})."
+    names = format_authors(authors)
+    head = f"{names if names.endswith('.') else names + '.'} ({row['year']})."
     if book:  # chapter: the essay's own year first, then the volume it is printed in
         pages = row["pages"]
         label = "pp." if "\u2013" in pages else "p."
@@ -108,6 +130,8 @@ def reference(row: dict, book: dict | None, authors: list[dict]) -> str:
         return f"{head} {sentence(row['title'])} {volume}{publisher}{url}".replace(
             "..", "."
         )
+    if row["type"] in OTHER_TYPES:
+        return other_reference(row, head)
     title = row["title"] + (" [Editorial]" if row["type"] == "editorial" else "")
     issue = f"({row['journal_issue']})" if row["journal_issue"] else ""
     if row["pages"]:
@@ -185,6 +209,8 @@ def build() -> tuple[dict, list[str]]:
                         "book_id": book["id"],
                     }
                     if book
+                    else {"title": row["venue"]}
+                    if row["type"] in OTHER_TYPES
                     else {
                         "title": JOURNAL,
                         "volume": row["journal_volume"],
@@ -205,7 +231,9 @@ def build() -> tuple[dict, list[str]]:
                 "apa": apa_md.replace("*", ""),
                 "cite_short": cite_short(authors, row["year"]),
                 "corpus": (
-                    {
+                    {"project": "ai-papers", "record_id": doc_id.split(":", 1)[1]}
+                    if row["type"] in OTHER_TYPES
+                    else {
                         "project": "elibrary",
                         "book_number": int(book["number"]),
                         "chapter_number": int(row["chapter_number"]),

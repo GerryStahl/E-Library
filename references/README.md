@@ -6,7 +6,7 @@ years, authors, titles or page ranges.
 | File | What it is |
 |---|---|
 | `books.csv` | the 22 volumes: title, author, `year` (when the volume was first published), publisher, URL |
-| `documents.csv` | one row per citable document: 470 ijCSCL articles and 337 e-library chapters |
+| `documents.csv` | one row per citable document: 470 ijCSCL articles, 337 e-library chapters and about 60 AI papers |
 | `build_references.py` | checks both tables and writes `references.json` |
 | `references.json` | generated; copied to `csclbot/data/` and `mybot/data/library/` (see `TARGETS` in the script) |
 
@@ -36,9 +36,9 @@ year.
 ## Columns of `documents.csv`
 
 `id` (never change an id: the search indexes use it) · `type` (journal_article, editorial,
-book_review, correction, book_chapter) · `authors` (`Family, Given; Family, Given`) · `year` ·
+book_review, correction, book_chapter, and for other works preprint, article, web_page, book) · `authors` (`Family, Given; Family, Given`) · `year` ·
 `title` · `journal_volume`, `journal_issue` (articles) · `book_id`, `chapter_number` (chapters) ·
-`pages` (`19–32`, with an en dash) · `article_number`, `doi`, `url` (articles) · `license`,
+`pages` (`19–32`, with an en dash) · `article_number`, `doi`, `url` (articles and other works) · `venue` (other works: site, journal or publisher; "arXiv" for preprints) · `license`,
 `license_url` (open-access articles) · `related` (`reprint_of:`, `reprinted_in:`, `same_text_as:` and
 an id, separated by `;`) · `original_reference` (the reference as you recorded it for the original
 publication, kept for your information) · `review` (a note; empty means checked).
@@ -46,6 +46,4 @@ publication, kept for your information) · `review` (a note; empty means checked
 ## Adding documents
 
 New ijCSCL articles and e-library chapters are new rows (the next `ijcscl:...` or `elibrary:<book>.<chapter>` id);
-a new volume is a row in `books.csv`. Other kinds of documents (for example AI papers) need
-their own `type` and reference format in `build_references.py` first, and the text of any new document must
-also be added to each project's search index (a separate step).
+a new volume is a row in `books.csv`. Other works, such as the AI papers (ids `ai:...`), use the types preprint, article, web_page and book (`other_reference()` in the script writes their references). MYbot's `scripts/catalog_papers.py` adds rows for new PDFs. The text of any new document must also be added to a search index (a separate step).
