@@ -32,9 +32,18 @@ BOOKS = HERE / "books.csv"
 DOCUMENTS = HERE / "documents.csv"
 OUTPUT = HERE / "references.json"
 TARGETS = [  # generated copies, so that each project runs from its own folder
-    HERE.parent.parent / "csclbot" / "data" / "references.json",
-    HERE.parent.parent / "mybot" / "data" / "library" / "references.json",
+    (
+        HERE.parent.parent / "csclbot" / "data" / "references.json",
+        True,
+    ),  # True: public only
+    (HERE.parent.parent / "mybot" / "data" / "library" / "references.json", False),
 ]
+PUBLIC_VALUES = {
+    "",
+    "full",
+    "summary",
+    "none",
+}  # `public` column; "none" keeps a document out of the hosted CSCLbot
 JOURNAL = "International Journal of Computer-Supported Collaborative Learning"
 TYPES = {"journal_article", "editorial", "book_review", "correction", "book_chapter"}
 OTHER_TYPES = {
@@ -171,6 +180,8 @@ def build() -> tuple[dict, list[str]]:
         doc_id = row["id"]
         if row["type"] not in TYPES:
             problems.append(f"{doc_id}: unknown type {row['type']!r}")
+        if row.get("public", "") not in PUBLIC_VALUES:
+            problems.append(f"{doc_id}: public must be full, summary, none or empty")
         if not re.fullmatch(r"\d{4}", row["year"]):
             problems.append(f"{doc_id}: year {row['year']!r} is not a four-digit year")
         authors = parse_authors(row["authors"])
@@ -255,6 +266,7 @@ def build() -> tuple[dict, list[str]]:
                 if row["license"]
                 else None,
                 "original_reference": row["original_reference"] or None,
+                "public": row.get("public") or None,
                 "review": {
                     "status": "review" if row["review"] else "ok",
                     "issues": [row["review"]] if row["review"] else [],
@@ -297,10 +309,17 @@ def main() -> None:
     text = json.dumps(data, ensure_ascii=False, indent=1)
     OUTPUT.write_text(text, encoding="utf-8")
     copied = []
-    for target in TARGETS:
+    public = {
+        **data,
+        "documents": [d for d in data["documents"] if d["public"] != "none"],
+    }  # for the hosted CSCLbot: documents marked "none" (e.g. a personally licensed book) are left out
+    public_text = json.dumps(public, ensure_ascii=False, indent=1)
+    for target, public_only in TARGETS:
         if target.parent.is_dir():
-            target.write_text(text, encoding="utf-8")
-            copied.append(str(target))
+            target.write_text(public_text if public_only else text, encoding="utf-8")
+            copied.append(
+                str(target) + (" (public documents only)" if public_only else "")
+            )
     documents = data["documents"]
     flagged = sum(d["review"]["status"] == "review" for d in documents)
     print(

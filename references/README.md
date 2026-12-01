@@ -41,7 +41,7 @@ book_review, correction, book_chapter, and for other works preprint, article, we
 `pages` (`19–32`, with an en dash) · `article_number`, `doi`, `url` (articles and other works) · `venue` (other works: site, journal or publisher; "arXiv" for preprints) · `license`,
 `license_url` (open-access articles) · `related` (`reprint_of:`, `reprinted_in:`, `same_text_as:` and
 an id, separated by `;`) · `original_reference` (the reference as you recorded it for the original
-publication, kept for your information) · `review` (a note; empty means checked).
+publication, kept for your information) · `review` (a note; empty means checked) · `public` (AI papers: `full` = full text may be public, `summary` = only summaries, keyword index and a link, `none` = left out of the hosted CSCLbot completely; `build_references.py` writes CSCLbot's copy of `references.json` without the `none` documents).
 
 ## Adding documents
 
