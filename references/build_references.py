@@ -71,9 +71,12 @@ def initials_of(given: str) -> str:
 
 
 def parse_authors(text: str) -> list[dict]:
-    """'Stahl, Gerry; Hesse, Friedrich' -> author dicts; a part without a comma is a group name."""
+    """'Stahl, Gerry; Hesse, Friedrich' -> author dicts; a part without a comma is a group name.
+    'Unknown' or an empty cell means no author: the work is then cited by its title (APA)."""
     out = []
     for part in filter(None, (p.strip() for p in text.split(";"))):
+        if part.lower() in {"unknown", "anonymous", "none", "n/a"}:
+            continue
         if "," in part:
             family, given = (x.strip() for x in part.split(",", 1))
             out.append(
@@ -96,13 +99,18 @@ def format_authors(authors: list[dict]) -> str:
     return ", ".join(names[:-1]) + ", & " + names[-1]
 
 
-def cite_short(authors: list[dict], year: str) -> str:
-    """APA in-text author-date: 'Kapur & Kinzer, 2009', 'Stahl et al., 2014'."""
+def cite_short(authors: list[dict], year: str, title: str = "") -> str:
+    """APA in-text author-date: 'Kapur & Kinzer, 2009', 'Stahl et al., 2014'. Without an author the
+    (shortened) title stands in: '"How LLMs think", 2025'."""
     families = [a.get("family") or a.get("literal", "") for a in authors]
+    if not families:
+        words = title.replace("\xa0", " ").split()
+        short = " ".join(words[:5]).rstrip(":,;.") + ("…" if len(words) > 5 else "")
+        return f'"{short or "Untitled"}", {year}'
     if len(families) > 2:
         who = f"{families[0]} et al."
     else:
-        who = " & ".join(families) or "Anon."
+        who = " & ".join(families)
     return f"{who}, {year}"
 
 
@@ -112,23 +120,28 @@ def sentence(title: str) -> str:
 
 
 def other_reference(row: dict, head: str) -> str:
-    """Preprints (venue 'arXiv'), papers in other journals or proceedings, web pages and books."""
+    """Preprints (venue 'arXiv'), papers in other journals or proceedings, web pages and books.
+    `head` is 'Authors. (year).'; without authors it is empty and the title comes first (APA)."""
     link = f"https://doi.org/{row['doi']}" if row["doi"] else row["url"]
     tail = f" {link}" if link else ""
     venue, title = row["venue"], row["title"]
+    when = f"({row['year']})."
     if row["type"] == "preprint":
         body = f"{sentence(title)} *{venue or 'arXiv'}*."
     elif row["type"] == "article":
         body = f"{sentence(title)} *{venue}*." if venue else sentence(title)
     else:  # web page, book: the title is the work
         body = f"*{title.rstrip('.')}*." + (f" {venue}." if venue else "")
+    if not head:  # no author: title, (year). rest
+        first, _, rest = body.partition(". ") if row["type"] in {"preprint", "article"} else body.partition(".")
+        return f"{first}. {when}{' ' + rest.strip() if rest.strip() else ''}{tail}".replace("..", ".")
     return f"{head} {body}{tail}".replace("..", ".")
 
 
 def reference(row: dict, book: dict | None, authors: list[dict]) -> str:
     """The APA reference with *italics* marked by asterisks."""
     names = format_authors(authors)
-    head = f"{names if names.endswith('.') else names + '.'} ({row['year']})."
+    head = f"{names if names.endswith('.') else names + '.'} ({row['year']})." if names else ""
     if book:  # chapter: the essay's own year first, then the volume it is printed in
         pages = row["pages"]
         label = "pp." if "\u2013" in pages else "p."
@@ -185,8 +198,8 @@ def build() -> tuple[dict, list[str]]:
         if not re.fullmatch(r"\d{4}", row["year"]):
             problems.append(f"{doc_id}: year {row['year']!r} is not a four-digit year")
         authors = parse_authors(row["authors"])
-        if not authors or not row["title"]:
-            problems.append(f"{doc_id}: authors and title are required")
+        if (not authors and row["type"] not in OTHER_TYPES) or not row["title"]:
+            problems.append(f"{doc_id}: authors (only works of the other types may have none) and title are required")
             continue
         chapter = row["type"] == "book_chapter"
         book = books.get(row["book_id"]) if chapter else None
@@ -240,7 +253,7 @@ def build() -> tuple[dict, list[str]]:
                 "url": (book["url"] if book else row["url"]) or None,
                 "apa_md": apa_md,
                 "apa": apa_md.replace("*", ""),
-                "cite_short": cite_short(authors, row["year"]),
+                "cite_short": cite_short(authors, row["year"], row["title"]),
                 "corpus": (
                     {"project": "ai-papers", "record_id": doc_id.split(":", 1)[1]}
                     if row["type"] in OTHER_TYPES
