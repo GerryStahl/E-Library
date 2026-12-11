@@ -1,9 +1,8 @@
-# E-Library — RAG Query System & Thematic Analysis Pipeline
+# eLibrary — RAG System for Querying and Thematic Analysis
 
 A personal research tool built around a 22-volume academic library authored by Gerry Stahl,
 primarily on computer-supported collaborative learning (CSCL) and related topics (philosophy of
-mind, dynamic geometry, collaborative design), but also including social philosophy, sculpture and ecology. 
-The E-Library is available at: https://gerrystahl.net/elibrary .
+mind, dynamic geometry, collaborative design), but also including social philosophy, sculpture and ecology. The RAG (Retrieval-Augmented Generation) system lets people ask free-form questions related to the 337 essays or chapters) in the eLibrary, available at: https://gerrystahl.net/elibrary. The RAG system scanned all the documents, set up an efficient search database, generated summaries (which are used on the eLibrary website), and defined a locally run query chatbot.  
 
 The project has several components:
 
@@ -12,7 +11,7 @@ The project has several components:
    Reciprocal Rank Fusion + cross-encoder reranking) backed by multiple versions of Anthropic Claude or local Ollama
    models, using a large semantic vector space of the e-library texts at various semantic levels.
 
-2. **A custom, local query interface for analyzing the e-library** — Allows choice of LMM model and provides
+2. **A custom, local query interface for analyzing the e-library** — Allows choice of LLM model and provides
 	long-term memory context for generating meaningful responses to searches of the texts.
 
 3. **Summaries of the books and chapters based on chunk semantics** — Summaries of each of the 22 books 
@@ -20,7 +19,7 @@ The project has several components:
 
 4. **Thematic analysis pipeline** — k-means clustering of the 17,441 base text chunks into 20
    semantic clusters, self-citation extraction (2,852 inline Stahl citations), and cluster
-   publication timeline visualisations tracing thematic development across period 1970–2026.
+   publication timeline visualizations tracing thematic development across period 1970–2026.
 
 5. **Long-term memory for the chat Copilot** — supplemental context for queries through several coordinated resources:
 - An overview Guide -- which is computer-readable (in MD format) as well as human-readable -- with technical detail and instructions.
